@@ -14,22 +14,22 @@ const Salesteam = () => {
     const teamData = [
         {
             id: 1,
-            name: "Ravie Mishraa",
-            role: "Manager-sales",
+            name: "Mr. Ravie Mishraa",
+            role: "Manager Sales",
             image: Ravie,
             linkedin: "#"
         },
 
         {
             id: 2,
-            name: "Saurabh Kumar",
-            role: "Assistant Manager-Sales",
+            name: "Mr. Saurabh Kumar",
+            role: "Assistant Manager Sales",
             image: saurabh,
 
         },
         {
             id: 3,
-            name: "Gulnar Farheen",
+            name: "Mrs. Gulnar Farheen",
             role: "Sales coordinator",
             image: Gulnar,
             linkedin: "#"

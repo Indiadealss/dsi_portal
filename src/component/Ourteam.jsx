@@ -1,7 +1,7 @@
 import teambanner from '../Images/teamsBanner.jpg';
 import soniMam from '../Images/Soni-mam.webp';
 import saurabh from '../Images/saurabhYadav.jpg';
-import Deepusir from '../Images/DeepuSir.webp';
+import Deepusir from '../Images/deepujaiswal.jpeg';
 import RichaMam from '../Images/richmam.webp';
 import { HR_PHONE, HR_PHONE_DISPLAY } from '../utils/contact';
 
@@ -25,7 +25,7 @@ const Ourteam = () => {
           <div className='shadow-xl md:mx-10 mt-10 py-3    bg-white flex flex-col md:flex-row'>
             <div>
               <div className='   overflow-hidden ms-4'>
-                <img src={soniMam} alt='...' className='w-80 rounded-t-full' />
+                <img src={soniMam} alt='...' className='w-80 h-[400px] object-cover object-top rounded-t-full' />
               </div>
 
               <h1 className='text-center text-[#313036] uppercase font-black text-xl'>Mrs. Soni Yadav</h1>
@@ -53,7 +53,7 @@ const Ourteam = () => {
           <div className='shadow-xl md:mx-10 mt-10 py-3 my-10    bg-white flex flex-col md:flex-row'>
             <div>
               <div className='   overflow-hidden ms-4'>
-                <img src={Deepusir} alt='...' className='w-80 rounded-t-full' />
+                <img src={Deepusir} alt='...' className='w-80 h-[400px] object-cover object-top rounded-t-full' />
               </div>
 
               <h1 className='text-center text-[#313036] uppercase font-black text-xl'>Mr. Deepu Jaswal</h1>
@@ -76,10 +76,10 @@ const Ourteam = () => {
           </div>
 
 
-          <div className='shadow-xl md:mx-10 mt-10 py-3    bg-white flex flex-col md:flex-row'>
+          {/* <div className='shadow-xl md:mx-10 mt-10 py-3    bg-white flex flex-col md:flex-row'>
             <div>
               <div className='   overflow-hidden ms-4'>
-                <img src={saurabh} alt='...' className='w-80 rounded-t-full' />
+                <img src={saurabh} alt='...' className='w-80 h-[400px] object-cover object-top rounded-t-full' />
               </div>
 
               <h1 className='text-center text-[#313036] uppercase font-black text-xl'>Mr. Saurav yadav</h1>
@@ -95,16 +95,16 @@ const Ourteam = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </div> */}
 
           
-          <div className='shadow-xl md:mx-10 mt-10 py-3 my-10    bg-white flex flex-col md:flex-row'>
+          {/* <div className='shadow-xl md:mx-10 mt-10 py-3 my-10    bg-white flex flex-col md:flex-row'>
             <div>
               <div className='    overflow-hidden ms-4'>
-                <img src={RichaMam} alt='...' className='w-80  rounded-t-full' />
+                <img src={RichaMam} alt='...' className='w-80 h-[400px] object-cover object-top rounded-t-full' />
               </div>
 
-              <h1 className='text-center text-[#313036] uppercase font-black text-xl'>Mrs. Richa Kesari</h1>
+              <h1 className='text-center text-[#313036] uppercase font-black text-xl'>Mrs. </h1>
             </div>
 
             <div className='mt-10 ms-10'>
@@ -124,7 +124,7 @@ const Ourteam = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </div> */}
 
 
         </div>
