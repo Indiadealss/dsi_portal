@@ -1,8 +1,8 @@
-import carers from '../Images/carrer.webp'
+import carers from '../Images/careers-banner-wide.webp'
 import { Modal } from 'antd';
 import Oppenings from './Opennings.jsx';
 import { useState } from 'react';
-import carrer from '../Images/carrers.jpg';
+import carrer from '../Images/careers-banner-square.jpg';
 import { HR_PHONE, HR_PHONE_DISPLAY } from '../utils/contact';
 
 const Carrer = () => {
@@ -139,14 +139,14 @@ const Carrer = () => {
       <div className="relative w-full h-[30vw] min-h-[60vh]">
         <img
           src={carers}
-          alt="Vrindavan Banner"
+          alt="Careers at IndiaDeals"
           sizes="100vw"
           className="object-cover hidden lg:block w-[-webkit-fill-available] h-[-webkit-fill-available]"
         />
 
         <img
           src={carrer}
-          alt="Vrindavan Banner"
+          alt="Careers at IndiaDeals"
          
           sizes="100vw"
           className="object-cover absolute lg:hidden"
