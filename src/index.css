@@ -36,6 +36,18 @@ img.img-reveal {
   display: none;
 }
 
+/* No scrollbar at all, still scrollable (carousels). Outside Tailwind's layers so it beats the
+   global "* { scrollbar-width: thin }" rule further down. */
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 
 .color-blue {
   color: #007BE2 !important;

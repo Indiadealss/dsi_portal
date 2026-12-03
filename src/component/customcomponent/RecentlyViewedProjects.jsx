@@ -69,9 +69,13 @@ const snapshot = (d, url, at = Date.now()) => {
     possession: d.Possession || "",
     status: d.availabestatus || "",
     rera: !!d.rera,
+    approved: d.approvalStatus === "approved",
     at,
   };
 };
+
+// only live projects with a picture make it into a row
+const showable = (p) => !!p.image && p.approved !== false && !!p.url;
 
 // Call when a project page has loaded
 export const rememberProject = (d, url) => {
@@ -147,7 +151,7 @@ function ProjectRow({ title, list, seen, onRemove, action }) {
         {action}
       </div>
       <div className="relative">
-        <div ref={track} onScroll={measure} className="flex gap-5 overflow-x-auto snap-x scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={track} onScroll={measure} className="no-scrollbar flex gap-5 overflow-x-auto snap-x scroll-smooth pb-2">
           {list.map((p) => <Card key={p.id} p={p} seen={seen} onRemove={onRemove} />)}
         </div>
         {edges.left && (
@@ -199,7 +203,7 @@ export default function RecentlyViewedProjects({ currentId, title = "Recently Vi
     if (!have || p.at > have.at) merged.set(p.id, have ? { ...p, url: have.url || p.url } : p);
   }
   const list = [...merged.values()]
-    .filter((p) => p.id !== String(currentId) && p.url && p.at > Math.max(hidden["*"] || 0, hidden[p.id] || 0))
+    .filter((p) => p.id !== String(currentId) && p.approved === true && showable(p) && p.at >Math.max(hidden["*"] || 0, hidden[p.id] || 0))
     .sort((a, b) => b.at - a.at)
     .slice(0, MAX);
 
@@ -245,7 +249,7 @@ export function SimilarProjects({ npxid, title = "Similar Projects" }) {
           status: p.availabestatus,
           rera: p.rera,
           seen: seen.has(String(p._id)),
-        })));
+        })).filter(showable));
       })
       .catch(() => {});
     return () => { live = false; };
