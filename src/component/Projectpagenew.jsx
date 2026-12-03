@@ -24,6 +24,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setProperty } from "./Redux/propertyidSlice";
 import Seo from "./Seo";
 import Leadgentaionform from "./customcomponent/Leadgentaionform";
+import RecentlyViewedProjects, { SimilarProjects, rememberProject } from "./customcomponent/RecentlyViewedProjects";
 
 
 
@@ -1059,6 +1060,12 @@ useEffect(() => {
     }
   }
 
+  // remember this project for the "Recently viewed" section (stored in the browser, no login needed).
+  // The list is read on the next project page, so this one doesn't show itself.
+  useEffect(() => {
+    if (propertyData?._id) rememberProject(propertyData, `/${slug}`);
+  }, [propertyData?._id]);
+
   useEffect(() => {
     if (!propertyData?._id || !user?.id) return;
 
@@ -1206,6 +1213,12 @@ useEffect(() => {
             </div>
           </div>
         </div>
+
+        {/* Projects like this one (same city, sector, type, budget) */}
+        <SimilarProjects npxid={d.npxid} />
+
+        {/* Projects this visitor opened before */}
+        <RecentlyViewedProjects currentId={d._id} />
       </div>
       {leadModel && (
         <div>

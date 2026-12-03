@@ -192,6 +192,10 @@ export const getproperty = async(id) => {
   return API.get(`/property/getProperty/${id}`);
 }
 
+export const getSimilarProjects = async (npxid, limit = 12) => {
+  return API.get(`/property/similar/${npxid}`, { params: { limit } });
+};
+
 export const getPropertyByRera = async(rera) => {
   return API.get(`/property/getPropertyByRera/${rera}`);
 }
