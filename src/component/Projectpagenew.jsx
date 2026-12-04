@@ -687,18 +687,33 @@ function FloorPlanBrochure({ images, propertyData,setLeadModel, cachedPdf}) {
 }
 
 // ── Amenities ─────────────────────────────────────────────────────────────────
+// very light shades, one per chip in turn
+const AMENITY_TINTS = [
+  "bg-sky-50/70 border-sky-100",
+  "bg-emerald-50/70 border-emerald-100",
+  "bg-amber-50/70 border-amber-100",
+  "bg-rose-50/70 border-rose-100",
+  "bg-violet-50/70 border-violet-100",
+  "bg-teal-50/70 border-teal-100",
+];
+
 function Amenities({ features, amenities }) {
   const all = [...(features || []), ...(amenities || [])];
   return (
     <div>
       <h2 className="heading-h6 text-gray-800 uppercase tracking-wide mb-3">Amenities</h2>
       <div className="flex flex-wrap gap-3">
-        {all.map((item, i) => (
-          <div key={i} className="flex items-center gap-2 bg-white border border-gray-200 rounded-md px-4 py-4 text-xs text-gray-700">
-            <img src={item.icon} alt={item.name} className="w-5 h-5 object-contain" onError={(e) => { e.target.style.display = "none"; }} />
-            {item.name}
-          </div>
-        ))}
+        {all.map((item, i) => {
+          const t = AMENITY_TINTS[i % AMENITY_TINTS.length];
+          return (
+            <div key={i} className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-[13px] font-medium text-[#001A2D] transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${t}`}>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
+                <img src={item.icon} alt={item.name} className="w-5 h-5 object-contain" onError={(e) => { e.target.style.display = "none"; }} />
+              </span>
+              {item.name}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
