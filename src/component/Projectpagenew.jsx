@@ -737,14 +737,16 @@ function LocationSection({ locatadvance, address }) {
           />
         </div>
         <div className="flex-1">
-          <ul className="space-y-3">
+          <ul className="divide-y divide-gray-100">
             {locatadvance?.map((loc, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-md bg-blue-500 mt-1.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">{loc.propertyName}</p>
-                  <p className="text-xs text-gray-500">{loc.name} · {loc.distance}</p>
+              <li key={i} className="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-semibold leading-snug text-[#001A2D]">{loc.propertyName}</p>
+                  <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-[#8A94A6]">{loc.name}</p>
                 </div>
+                {loc.distance && (
+                  <p className="shrink-0 text-right text-sm font-bold text-[#1D85DB] whitespace-nowrap">{loc.distance}</p>
+                )}
               </li>
             ))}
           </ul>
@@ -1129,7 +1131,7 @@ useEffect(() => {
             : null
         }
       />
-      <div className="w-full md:max-w-[1300px] mx-auto  py-4 px-4 lg:px-0">
+      <div className="w-full md:max-w-[1520px] mx-auto py-4 px-4 lg:px-8">
         {/* Breadcrumb */}
         <nav className="text-[12px] curdor-default text-gray-500 mb-4 flex items-center gap-1 flex-wrap font-medium">
           {["Home", "All Project", d.location?.[0]?.City, d.availabestatus, d.projectname].map((crumb, i, arr) => (
