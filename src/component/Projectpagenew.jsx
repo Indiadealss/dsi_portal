@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { displayPrice, inrShort } from "../utils/price";
 import {
   MapPin, Heart, Share2, ChevronLeft, ChevronRight,
   Download, Phone, Calendar, CheckCircle, Home, Info,
@@ -172,13 +173,7 @@ Purvanchal Royal Atlantis Phase 1 has a sprawling campus surrounded by lush, lan
 // ────────────────────────────────────────────────────────────────────────────
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
-const formatPrice = (val) => {
-  if (!val) return "";
-  const n = Number(val);
-  if (n >= 10000000) return `${(n / 10000000).toFixed(2)} Cr`;
-  if (n >= 100000) return `${(n / 100000).toFixed(2)} L`;
-  return n.toLocaleString("en-IN");
-};
+const formatPrice = (val) => inrShort(val);
 
 const safeParseJSON = (val) => {
   if (typeof val !== "string") return val;
@@ -365,7 +360,7 @@ function InfoCard({ data, propertyData, saved, onToggleSaved }) {
 
       <div className="mt-[35px]">
         <p className="text-xs uppercase tracking-wide font-medium text-[#001A2D]"><span className="font-bold">Starting From</span></p>
-        <p className="text-lg md:text-4xl font-bold text-[#1D85DB] mt-0.5">{data.price}<sup>*</sup></p>
+        <p className="text-lg md:text-4xl font-bold text-[#1D85DB] mt-0.5">{displayPrice(data.price) || "Price on request"}<sup>*</sup></p>
       </div>
 
       {/* Unit type chips */}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { displayPrice } from "../../utils/price";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ShieldCheck, ArrowRight, ArrowLeft, X } from "lucide-react";
@@ -85,7 +86,7 @@ export const rememberProject = (d, url) => {
 };
 
 // ── card + row ───────────────────────────────────────────────────────────────
-const priceText = (p) => (!p ? "Price on request" : /₹|rs/i.test(p) ? p : `₹ ${p}`);
+const priceText = (p) => (displayPrice(p) ? `₹ ${displayPrice(p)}` : "Price on request");
 
 function Card({ p, seen, onRemove }) {
   const label = p.possession ? `Possession from ${p.possession}` : p.status;
