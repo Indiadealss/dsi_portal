@@ -4,8 +4,9 @@ import Footer from "./component/Footer";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 const Layout = () => {
-  const phoneNumber = " 9818763100";
-  const whatsappNumber = " 9818763100";
+  // IndiaDeals number with country code, no spaces or "+" (tel: adds the "+"; wa.me wants digits only)
+  const phoneNumber = "919818763100";
+  const whatsappNumber = "919818763100";
 
   const location = useLocation();
 

@@ -660,7 +660,7 @@ export default function PropertyDetailsPage() {
                   className="flex-1 bg-[#2F73D9] text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition">
                   Submit Now
                 </button>
-                <a href="tel:+919818764200"
+                <a href="tel:+919818763100"
                   className="flex-1 border border-[#2F73D9] text-[#2F73D9] font-semibold py-3 rounded-lg text-center hover:bg-blue-50 transition">
                   Call Now
                 </a>

@@ -394,7 +394,7 @@ export default function Chanel() {
                                indiadealsgroup@gmail.com
                             </li>
                             <li>
-                                +91 9818764200
+                                +91-9818763100
                             </li>
                             <li>
                                UNIT No: 320, TOWER C, GOLDEN I, TECHZONE 4, Greater  Noida, 201009 
