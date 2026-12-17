@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import * as XLSX from "xlsx";
 import { adminApi, approveProperty, rejectProperty } from "../api/api";
 import ExportStatusMenu from "./ExportStatusMenu";
+import { isApprover } from "../utils/permissions";
 
 // Admin-only control room: platform-wide stats, every property, every lead, every user.
 // The backend (/api/admin/*) re-checks the admin role on every request.
@@ -188,6 +189,7 @@ function Overview({ goTo, setActiveNav }) {
 
 // ── Properties ──────────────────────────────────────────────────────────────
 function Properties({ initialFilters, goTo }) {
+  const canApprove = isApprover(useSelector((state) => state.user.mobile));
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [approvalStatus, setApprovalStatus] = useState(initialFilters.approvalStatus || "");
@@ -350,10 +352,10 @@ function Properties({ initialFilters, goTo }) {
                         <a href={url} target="_blank" rel="noreferrer" className={`${actionBtn} inline-flex items-center border-gray-200 text-gray-700 hover:bg-gray-50`}>View</a>
                       )}
                       <button onClick={() => navigate(`/edit-property/${p._id}`)} className={`${actionBtn} border-gray-200 text-gray-700 hover:bg-gray-50`}>Edit</button>
-                      {p.approvalStatus !== "approved" && (
+                      {canApprove && p.approvalStatus !== "approved" && (
                         <button disabled={busy} onClick={() => run(p._id, () => approveProperty(p._id))} className={`${actionBtn} border-green-200 text-green-700 hover:bg-green-50`}>Approve</button>
                       )}
-                      {p.approvalStatus !== "rejected" && (
+                      {canApprove && p.approvalStatus !== "rejected" && (
                         <button disabled={busy} onClick={() => onReject(p)} className={`${actionBtn} border-amber-200 text-amber-700 hover:bg-amber-50`}>Reject</button>
                       )}
                       <button
@@ -378,7 +380,7 @@ function Properties({ initialFilters, goTo }) {
 }
 
 // ── Leads ───────────────────────────────────────────────────────────────────
-function Leads({ initialFilters }) {
+export function Leads({ initialFilters = {} }) {
   const [search, setSearch] = useState("");
   const [property, setProperty] = useState(initialFilters.property || "");
   const [page, setPage] = useState(1);

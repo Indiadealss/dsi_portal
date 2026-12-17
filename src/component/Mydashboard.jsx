@@ -16,9 +16,9 @@ import ProfileVerificationPage from "./Profilevarification";
 import CreateBlog from "./Createblog";
 import BusinessProfile from "./BusinessProfile";
 import PropertyApprovals from "./PropertyApprovals";
-import AdminPanel from "./AdminPanel";
+import AdminPanel, { Leads as AllLeads } from "./AdminPanel";
 import BulkProjectUpload from "./BulkProjectUpload";
-import { isProjectAdmin } from "../utils/permissions";
+import { isApprover } from "../utils/permissions";
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  API  — replace the URL with your real endpoint.
@@ -112,7 +112,7 @@ const BASE_NAV = [
   { id: "admin",        label: "Admin Panel",          icon: "shield",      adminOnly: true },
   { id: "dashboard",    label: "Dashboard",            icon: "listing"      },
   { id: "postProperty", label: "Post Property",        icon: "plus"         },
-  { id: "bulkupload",   label: "Bulk Project Upload",  icon: "upload",      projectAdminOnly: true },
+  { id: "bulkupload",   label: "Bulk Project Upload",  icon: "upload"       },
   { id: "listings",     label: "My Listings",          icon: "layers"       },
   // { id: "saved",        label: "Saved Properties",     icon: "bookmark"     },
   { id: "leads",        label: "Leads & Inquiries",    icon: "users"        },
@@ -120,7 +120,8 @@ const BASE_NAV = [
   { id: "notifications",label: "Notifications",        icon: "bell"         },
   { id: "subscription", label: "Subscription & Plan",  icon: "subscription" },
   { id: "campaign",     label: "Campaign",             icon: "campaign",    adminOnly: true },
-  { id: "approvals",    label: "Property Approvals",   icon: "approve",     adminOnly: true },
+  { id: "approvals",    label: "Property Approvals",   icon: "approve",     approverOnly: true },
+  { id: "allleads",     label: "All Leads",            icon: "users",       approverOnly: true },
   { id: "verification", label: "Profile Verification", icon: "shield"       },
   { id: "settings",     label: "Settings",             icon: "settings"     },
   { id: "help",         label: "Help & Support",       icon: "help"         },
@@ -164,8 +165,8 @@ const [settingsPage, setSettingsPage] = useState("main");
     return () => window.clearInterval(t);
   }, [user.id]);
 
-  const canBulkUpload = isProjectAdmin(user.mobile);
-  const NAV = BASE_NAV.filter((item) => (!item.adminOnly || isAdmin) && (!item.projectAdminOnly || canBulkUpload));
+  const canApprove = isApprover(user.mobile);
+  const NAV = BASE_NAV.filter((item) => (!item.adminOnly || isAdmin) && (!item.approverOnly || canApprove));
 
   // "createcampaign" is a sub-view reached from inside the Campaign tab —
   // it's a valid destination even though it has no entry in BASE_NAV.
@@ -177,7 +178,7 @@ const [settingsPage, setSettingsPage] = useState("main");
     if (!NAV.some((item) => item.id === activeNav) && !EXTRA_VALID_TABS.includes(activeNav)) {
       setActiveNav("dashboard");
     }
-  }, [isAdmin, canBulkUpload, activeNav]);
+  }, [isAdmin, canApprove, activeNav]);
 
   const nav = (
     <nav style={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -300,9 +301,15 @@ const [settingsPage, setSettingsPage] = useState("main");
           {activeNav === "subscription" && <SubscriptionPlanDashboard />}
           {isAdmin && activeNav === 'campaign' && <CampaignManagementDashboard  setActiveNav={setActiveNav} />}
           {isAdmin && activeNav === 'createcampaign' && <CreateCampaignForm setActiveNav={setActiveNav}/>}
-          {isAdmin && activeNav === 'approvals' && <PropertyApprovals />}
+          {canApprove && activeNav === 'approvals' && <PropertyApprovals />}
+          {canApprove && activeNav === 'allleads' && (
+            <div className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white">
+              <h2 className="px-4 pt-4 text-lg font-bold text-gray-900">All Leads</h2>
+              <AllLeads />
+            </div>
+          )}
           {isAdmin && activeNav === 'admin' && <AdminPanel setActiveNav={setActiveNav} />}
-          {canBulkUpload && activeNav === 'bulkupload' && <BulkProjectUpload />}
+          {activeNav === 'bulkupload' && <BulkProjectUpload />}
           {/* {activeNav === 'settings' && <Settingdashboard />} */}
           {activeNav === 'help' && <Helpandsupport />}
           {activeNav === 'messages' && <Messagedashbord />}

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateField } from './Redux/propertySlice';
-import { isProjectAdmin } from '../utils/permissions';
 
 export const Postbasicdetailsform = ({ setValidator }) => {
 
@@ -228,7 +227,6 @@ const addUnitRow = () => {
     return true;
   }
 
-  const user = useSelector(state => state.user);
   // console.log(user.mobile);
   
   
@@ -240,7 +238,6 @@ const addUnitRow = () => {
                             <div className='flex my-3'>
                                 
                                 {lokingButton
-                                .filter(item => isProjectAdmin(user.mobile) ? true : item.name !== "Project" )
                                 .map((item, index) => {
                                     return (
                                         <button key={index} name={item.name} className={`${lookSelection === item.name ? 'bg-gray-100     font-normal text-gray-900  cursor-pointer px-3 rounded-full text-sm mx-1' : 'bg-white border border-gray-300 font-normal text-gray-500  cursor-pointer px-3 rounded-full text-sm mx-1'} ${item.name === 'pg' && selection === 'commercial' ? 'hidden' : 'block'}`} onClick={lookButton}>{item.title}</button>

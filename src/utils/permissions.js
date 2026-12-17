@@ -1,9 +1,11 @@
-// Mobiles allowed to post projects and use bulk project upload.
-// The backend re-checks bulk upload (indiadealss_backend/utils/bulkUploadAccess.js) — keep both lists in sync.
-export const PROJECT_ADMIN_MOBILES = ["+917906518272"];
+// Anyone can post projects and use bulk project upload (each user sees only their own bulk uploads).
 
-// compare on the last 10 digits so "+91 79065 18272" and "7906518272" both match
+// compare on the last 10 digits so "+91 98187 52056" and "9818752056" both match
 const last10 = (mobile) => String(mobile || "").replace(/\D/g, "").slice(-10);
 
-export const isProjectAdmin = (mobile) =>
-  !!last10(mobile) && PROJECT_ADMIN_MOBILES.some((m) => last10(m) === last10(mobile));
+// Mobiles that may approve / reject properties and see every lead.
+// The backend re-checks this (indiadealss_backend/utils/approverAccess.js) — keep both lists in sync.
+export const APPROVER_MOBILES = ["+919818752056"];
+
+export const isApprover = (mobile) =>
+  !!last10(mobile) && APPROVER_MOBILES.some((m) => last10(m) === last10(mobile));

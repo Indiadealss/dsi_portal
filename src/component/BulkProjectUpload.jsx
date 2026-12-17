@@ -18,7 +18,7 @@ import shop from "../Images/shop.jpeg";
 // Residential and commercial have separate templates (Projects + Units sheets).
 // All validation runs on the backend (dry run first), so the preview shows exactly
 // what the upload will do. Uploaded projects stay "pending" until approved.
-// Visible only to isProjectAdmin(); the backend re-checks the mobile.
+// Open to every logged-in user; each user sees only their own uploads (approvers see all).
 
 const PROJECT_TYPES = {
   residential: ["1 Bhk", "2 Bhk", "3 Bhk", "4 Bhk", "5 Bhk", "1 Rk", "Studio Appartment", "Land", "Independent House/Villa", "Farmhouse"],
