@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./component/Nevbar";
 import Footer from "./component/Footer";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import EnquiryPopup from "./component/customcomponent/EnquiryPopup";
 
 const Layout = () => {
   // IndiaDeals number with country code, no spaces or "+" (tel: adds the "+"; wa.me wants digits only)
@@ -62,6 +63,9 @@ const encodedMessage = encodeURIComponent(message);
      {!hideLayout && <Navbar />}
       <Outlet />
       {!hideLayout && <Footer />}
+
+      {/* site-wide enquiry form (opens by itself on property / listing / project pages) */}
+      {!hideLayout && <EnquiryPopup />}
 
       {/* Floating Buttons */}
       {!hideFloatingContact && (

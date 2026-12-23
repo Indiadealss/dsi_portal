@@ -647,3 +647,6 @@ export const getUserConnected = async (userId) => {
 //     }
 //   }
 // );
+// Pop-up enquiry form: OTP to the mobile first, then the enquiry with that OTP
+export const sendEnquiryOtp = (mobile) => API.post("/lead/enquiry/send-otp", { mobile });
+export const submitEnquiry = (data) => API.post("/lead/enquiry", data);
