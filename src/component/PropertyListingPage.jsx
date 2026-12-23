@@ -9,16 +9,17 @@ import { Link } from "react-router-dom";
 
 
 
-// Mock paginated API — replace with: getOnlyProperties(page, 'noida', purpose)
-async function fetchPropertiesAPI(page, purpose) {
-  const res = await getOnlyProperties(page, 'noida', purpose === 'all' ? 'sell' : purpose);
+// cities: selected locations; several are sent as "noida|delhi". None selected = all India.
+async function fetchPropertiesAPI(page, purpose, cities = []) {
+  const location = encodeURIComponent(cities.join("|") || "all india");
+  const res = await getOnlyProperties(page, location, purpose === 'all' ? 'sell' : purpose);
   const data = res.data?.data || [];
 
   console.log(data, 'data is console');
   
   return {
     data,
-    total: res.data?.total || data.length,
+    total: res.data?.totalItems ?? data.length,
     totalPages: res.data?.totalPages || 1,
     page,
   };
@@ -220,11 +221,23 @@ function FilterPanel({ filters, onFiltersChange, onApply, onClear }) {
 
   const set = (key, val) => setLocal(f => ({ ...f, [key]: val }));
 
-  const handleApply = () => { onFiltersChange(local); onApply?.(); };
+  // a location that was typed but not ticked still counts when filters are applied
+  const handleApply = () => {
+    const typed = locationInput.trim();
+    const alreadySelected = local.cities.some((c) => c.toLowerCase() === typed.toLowerCase());
+    const next = typed && !alreadySelected ? { ...local, cities: [...local.cities, typed] } : local;
+    setLocal(next);
+    setLocationInput("");
+    setLocations([]);
+    onFiltersChange(next);
+    onApply?.();
+  };
 
   const handleClear = () => {
     const cleared = { cities: [], propertyType: [], bhk: [], furnishing: [], availStatus: [], minBudget: "", maxBudget: "" };
     setLocal(cleared);
+    setLocationInput("");
+    setLocations([]);
     onFiltersChange(cleared);
     onClear?.();
   };
@@ -254,6 +267,7 @@ function FilterPanel({ filters, onFiltersChange, onApply, onClear }) {
             type="text"
             value={locationInput}
             onChange={(e) => getLocation(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") handleApply(); }}
             placeholder="Search location..."
             style={{
               width: "100%",
@@ -282,11 +296,16 @@ function FilterPanel({ filters, onFiltersChange, onApply, onClear }) {
 
           {/* MultiCheck */}
           <MultiCheck
-            options={locations
-              .map((loc) => loc?.city || loc?.name)
-              .filter(Boolean)}
+            options={[...new Set([
+              ...local.cities, // keep selected ones visible so they can be unticked
+              ...locations.map((loc) => loc?.city || loc?.name).filter(Boolean),
+            ])]}
             selected={local.cities}
-            onChange={(v) => set("cities", v)}
+            onChange={(v) => {
+              // ticking a suggestion replaces the half-typed text
+              if (v.length > local.cities.length) { setLocationInput(""); setLocations([]); }
+              set("cities", v);
+            }}
           />
 
         </Accordion>
@@ -736,21 +755,30 @@ const createSlug = (p) => {
 
    const propertyUrl = `/${createSlug(allProperties)}`;
 
-  // ── Fetch on listingType or page change ────────────────────────────────────
+  // ── Fetch on listingType, page or location change ──────────────────────────
   useEffect(() => {
+    let stale = false; // ignore a slow response once a newer request has started
     const purposeMap = { all: "all", buy: "sell", rent: "rent", lease: "lease" };
     const purpose = purposeMap[listingType] || "all";
 
     setLoading(true);
-    fetchPropertiesAPI(page, purpose)
+    fetchPropertiesAPI(page, purpose, filters.cities)
       .then(res => {
+        if (stale) return;
         setAllProperties(res.data.map(formatProperty));
         setServerTotal(res.total);
         setServerTotalPages(res.totalPages);
       })
       .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [listingType, page]);
+      .finally(() => { if (!stale) setLoading(false); });
+    return () => { stale = true; };
+  }, [listingType, page, filters.cities]);
+
+  // new filters start again from page 1
+  const handleFiltersChange = (next) => {
+    setFilters(next);
+    setPage(1);
+  };
 
   // Reset page when listing type changes
   const handleListingTypeChange = (t) => {
@@ -762,19 +790,7 @@ const createSlug = (p) => {
   // ── Client-side filter + sort (applied on top of server results) ───────────
   const filtered = allProperties.filter((p) => {
 
-    // Location
-    if (
-      filters.cities.length &&
-      !filters.cities.some((c) => {
-        if (!c || !p.location) return false;
-
-        return p.location
-          .toLowerCase()
-          .includes(String(c).toLowerCase());
-      })
-    ) {
-      return false;
-    }
+    // Location is filtered by the server (see fetchPropertiesAPI)
 
     // Property Type
     if (
@@ -837,7 +853,7 @@ const createSlug = (p) => {
         {/* Desktop Sidebar */}
         {!isMobile && (
           <aside style={{ width: "260px", flexShrink: 0, background: "#fff", border: "1px solid #E5E7EB", borderRadius: "14px", padding: "18px", position: "sticky", top: "24px", maxHeight: "calc(90vh - 48px)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
-            <FilterPanel filters={filters} onFiltersChange={setFilters} onApply={() => { }} onClear={() => { }} />
+            <FilterPanel filters={filters} onFiltersChange={handleFiltersChange} onApply={() => { }} onClear={() => { }} />
           </aside>
         )}
 
@@ -971,7 +987,7 @@ const createSlug = (p) => {
               <p style={{ fontSize: "16px", fontWeight: 600, color: "#374151" }}>No properties found</p>
               <p style={{ fontSize: "13px", marginTop: "4px" }}>Try adjusting your filters or switching tabs</p>
               {activeFilterCount > 0 && (
-                <button onClick={() => setFilters(EMPTY_FILTERS)} style={{ marginTop: "12px", padding: "8px 20px", background: "#2563eb", color: "white", border: "none", borderRadius: "8px", cursor: "pointer",  fontSize: "13px", fontWeight: 600 }}>
+                <button onClick={() => handleFiltersChange(EMPTY_FILTERS)} style={{ marginTop: "12px", padding: "8px 20px", background: "#2563eb", color: "white", border: "none", borderRadius: "8px", cursor: "pointer",  fontSize: "13px", fontWeight: 600 }}>
                   Clear Filters
                 </button>
               )}
@@ -1006,7 +1022,7 @@ const createSlug = (p) => {
       {/* Mobile Bottom Sheet */}
       {isMobile && (
         <BottomSheet open={mobileFilterOpen} onClose={() => setMobileFilterOpen(false)}>
-          <FilterPanel filters={filters} onFiltersChange={setFilters} onApply={() => setMobileFilterOpen(false)} onClear={() => setMobileFilterOpen(false)} />
+          <FilterPanel filters={filters} onFiltersChange={handleFiltersChange} onApply={() => setMobileFilterOpen(false)} onClear={() => setMobileFilterOpen(false)} />
         </BottomSheet>
       )}
     </div>
