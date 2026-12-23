@@ -1,6 +1,7 @@
 import React from 'react'
 import { IoCheckmarkOutline } from "react-icons/io5";
 import { AiFillInfoCircle } from "react-icons/ai";
+import { hasStatus } from '../../utils/status';
 
 const Reracollapse = ({propertys}) => {
 
@@ -19,7 +20,7 @@ const Reracollapse = ({propertys}) => {
           <span className='text-[10px] my-1 px-1'>{propertys.availabestatus}</span>
         </div>
 
-        <div className={propertys.availabestatus === 'Ready to move' ? 'hidden' : 'flex rounded border bg-gray-100 mx-1'}>
+        <div className={hasStatus(propertys.availabestatus, 'Ready to move') && !hasStatus(propertys.availabestatus, 'Under construction') && !hasStatus(propertys.availabestatus, 'Pre Launch') ? 'hidden' : 'flex rounded border bg-gray-100 mx-1'}>
           {propertys.possession}
         </div>
       </div>

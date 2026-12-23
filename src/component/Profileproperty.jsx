@@ -13,6 +13,7 @@ import computerTable from '../Images/computerTable.avif';
 import { MdEdit } from "react-icons/md";
 import shop from '../Images/shop.jpeg'
 import { parseProjectDoc } from '../utils/parseProjectDoc';
+import { hasStatus, toggleStatus } from '../utils/status';
 const onChange = (date, dateString) => {
   // console.log(date, dateString);
 };
@@ -571,7 +572,12 @@ const handleBuildPlotarea = (newUnit) => {
     setCarpetArea(prev => !prev);
   }
 
+  // several can be selected (saved as "Pre Launch, Under construction" — see utils/status.js)
   const availabilityStatus = [
+    {
+      name: 'Pre Launch',
+      label: 'Pre Launch',
+    },
     {
       name: 'Ready to move',
       label: 'Ready to move',
@@ -1587,11 +1593,12 @@ const handleBuildPlotarea = (newUnit) => {
       </div>
       <div className={`${propertyDataFirst.purpose === 'pg' ? 'hidden' : 'block'}`}>
         <p className='font-medium text-lg'>Availability Status</p>
+        <p className='text-xs text-gray-500'>You can select more than one.</p>
         <div className="flex">
           {availabilityStatus.map((item, index) => {
             return (
-              <button name={item.name} key={index} onClick={(e) => setChoiseProperty(e.currentTarget.name)}
-                className={`${availabestatus === item.name ? "text-sm mx-2 text-gray-500 font-normal my-2  p-2 rounded-full cursor-pointer bg-gray-100" : "text-sm mx-2 text-gray-500 font-normal my-2 border p-2 rounded-full cursor-pointer border-1 border-gray-200"}`}
+              <button name={item.name} key={index} onClick={(e) => { const name = e.currentTarget.name; setChoiseProperty((cur) => toggleStatus(cur, name)); }}
+                className={`${hasStatus(availabestatus, item.name) ? "text-sm mx-2 text-gray-500 font-normal my-2  p-2 rounded-full cursor-pointer bg-gray-100" : "text-sm mx-2 text-gray-500 font-normal my-2 border p-2 rounded-full cursor-pointer border-1 border-gray-200"}`}
               >{item.label}</button>
             )
           })}
@@ -1625,9 +1632,9 @@ const handleBuildPlotarea = (newUnit) => {
           })}
         </div>
       </div>
-      <p className={`${availabestatus === 'Ready to move' ? 'font-medium text-lg my-5' : 'hidden'}`}>Age of Property</p>
+      <p className={`${hasStatus(availabestatus, 'Ready to move') ? 'font-medium text-lg my-5' : 'hidden'}`}>Age of Property</p>
       <div className="flex my-5">
-        <div className={`${availabestatus === 'Ready to move' ? 'font-medium text-lg' : 'hidden'}`} >
+        <div className={`${hasStatus(availabestatus, 'Ready to move') ? 'font-medium text-lg' : 'hidden'}`} >
           {ageOfProperty.map((item, index) => {
             return (
               <button
@@ -1643,7 +1650,7 @@ const handleBuildPlotarea = (newUnit) => {
 
         {/* possession section */}
 
-        <form className={`${availabestatus === 'Under construction' ? 'w-full mx-auto' : 'hidden'}`}>
+        <form className={`${hasStatus(availabestatus, 'Under construction') || hasStatus(availabestatus, 'Pre Launch') ? 'w-full mx-auto' : 'hidden'}`}>
           <label className="block mb-2 font-medium text-gray-900">
             Possession By
           </label>

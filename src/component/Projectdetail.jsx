@@ -31,6 +31,7 @@ import { setTitle } from './Redux/titleSlice';
 import MobileGallery from './customcomponent/MobileGallery';
 import Customenquiryform from './customcomponent/Customenquiryform';
 import InlineMarkdown from './customcomponent/InlineMarkdown';
+import { hasStatus } from '../utils/status';
 
 
 
@@ -546,7 +547,7 @@ try {
                 {
                   key: '1',
                   label: propertys.availabestatus,
-                  children: propertys.availabestatus === "Ready to move" ? (
+                  children: hasStatus(propertys.availabestatus, "Ready to move") && !hasStatus(propertys.availabestatus, "Under construction") && !hasStatus(propertys.availabestatus, "Pre Launch") ? (
                     <p></p>
                   ) : (
                     <p className="text-gray-600">Completion {propertys.Possession}</p>

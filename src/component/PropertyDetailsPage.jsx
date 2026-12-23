@@ -15,6 +15,7 @@ import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setProperty as setPropertyInStore } from "./Redux/propertyidSlice";
 import { publicMobile, whatsappNumber } from "../utils/contact";
+import { statusList } from "../utils/status";
 
 const SIMILAR = [
   { img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&auto=format&fit=crop", name: "Stellar IT Park", location: "Sector 62, Noida", price: "₹85 L", area: "1100 sq.ft", type: "Office Space", status: "FOR SALE" },
@@ -297,11 +298,11 @@ export default function PropertyDetailsPage() {
                     <ChevronRight size={18} />
                   </button>
                   <div className="absolute top-3 left-3 flex gap-2">
-                    {property.availabestatus && (
-                      <span className="bg-[#24B15A] text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
-                        {property.availabestatus}
+                    {statusList(property.availabestatus).map((status) => (
+                      <span key={status} className="bg-[#24B15A] text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
+                        {status}
                       </span>
-                    )}
+                    ))}
                     <span className="bg-[#2F73D9] text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
                       For Sale
                     </span>
@@ -369,11 +370,12 @@ export default function PropertyDetailsPage() {
                   { icon: stairs, label: "Floor", val: property.floor && property.totalfloor ? `${property.floor}rd / ${property.totalfloor}` : "" },
                   { icon: parking, label: "Parking", val: property.parking },
                   { icon: powerBackup, label: "Power Backup", val: property.pobackup },
-                  { icon: readyToMove, label: "Status", val: property.availabestatus },
+                  // one box per status
+                  ...statusList(property.availabestatus).map((status) => ({ icon: readyToMove, label: "Status", val: status, key: `status-${status}` })),
                 ]
                   .filter((f) => f.val && f.val !== "null" && f.val !== "undefined")
                   .map((f) => (
-                    <div key={f.label} className="flex flex-col w-max items-center justify-center border border-[#E6E6E6] rounded-lg py-1 px-4 text-center gap-1">
+                    <div key={f.key || f.label} className="flex flex-col w-max items-center justify-center border border-[#E6E6E6] rounded-lg py-1 px-4 text-center gap-1">
                       <img src={f.icon} className="w-5 h-5" alt={f.label} />
                       <span className="text-xs font-bold text-[#1F1F1F] leading-tight">{f.val}</span>
                       <span className="text-[10px] text-[#6E6E6E]">{f.label}</span>

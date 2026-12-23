@@ -16,6 +16,7 @@ import { getAlltyprojects, searchaddress } from "../api/api";
 import { IoIosArrowDown } from "react-icons/io";
 import { Link, useLocation } from "react-router-dom";
 import { toPlainText } from "../utils/markdownText";
+import { hasStatus } from '../utils/status';
 
 const AllProjects = () => {
 
@@ -563,14 +564,18 @@ console.log(locationName);
     if (sortBy === "Ready To Move") {
       projects = projects.filter(
         (item) =>
-          item.status === "Ready To Move"
+          hasStatus(item.status, "Ready To Move")
       );
+    }
+
+    if (sortBy === "Pre Launch") {
+      projects = projects.filter((item) => hasStatus(item.status, "Pre Launch"));
     }
 
     if (sortBy === "Under Construction") {
       projects = projects.filter(
         (item) =>
-          item.status === "Under Construction"
+          hasStatus(item.status, "Under Construction")
       );
     }
 
@@ -967,6 +972,9 @@ console.log(locationName);
                   <option value="Under Construction">
                     Under Construction
                   </option>
+                  <option value="Pre Launch">
+                    Pre Launch
+                  </option>
                   <option value="New Launch">
                     New Launch
                   </option>
@@ -1055,18 +1063,18 @@ console.log(locationName);
 
                   {/* Mobile Status */}
                   <div
-                    className={`absolute top-3 right-3 flex lg:hidden items-center gap-2 px-3 py-1 rounded-lg text-[10px] font-medium z-10 ${project.status === "Ready To Move"
+                    className={`absolute top-3 right-3 flex lg:hidden items-center gap-2 px-3 py-1 rounded-lg text-[10px] font-medium z-10 ${hasStatus(project.status, "Ready To Move")
                       ? "border border-green-500 text-green-600 bg-green-50"
-                      : project.status === "Under Construction"
+                      : hasStatus(project.status, "Under Construction")
                         ? "border border-yellow-500 text-yellow-600 bg-yellow-50"
                         : "border border-amber-500 text-amber-600 bg-amber-50"
                       }`}
                   >
                     <img
                       src={
-                        project.status === "Ready To Move"
+                        hasStatus(project.status, "Ready To Move")
                           ? readyToMove
-                          : project.status === "Under Construction"
+                          : hasStatus(project.status, "Under Construction")
                             ? precision_manufacturing
                             : new_launch
                       }
@@ -1137,18 +1145,18 @@ console.log(locationName);
                 <div className="border-l border-[#C8DDF0] flex flex-row lg:flex-col justify-between items-center py-1 lg:py-6">
 
                   <div
-                    className={`hidden lg:flex  items-center justify-between lg:justify-center gap-2 px-4 py-2 rounded-lg text-[11px] min-w-[170px] text-center mx-auto font-medium ${project.status === "Ready To Move"
+                    className={`hidden lg:flex  items-center justify-between lg:justify-center gap-2 px-4 py-2 rounded-lg text-[11px] min-w-[170px] text-center mx-auto font-medium ${hasStatus(project.status, "Ready To Move")
                       ? "border border-green-500 text-green-600 bg-green-50"
-                      : project.status === "Under Construction"
+                      : hasStatus(project.status, "Under Construction")
                         ? "border border-yellow-500 text-yellow-600 bg-yellow-50"
                         : "border border-amber-500 text-amber-600 bg-amber-50"
                       }`}
                   >
                     <img
                       src={
-                        project.status === "Ready To Move"
+                        hasStatus(project.status, "Ready To Move")
                           ? readyToMove
-                          : project.status === "Under Construction"
+                          : hasStatus(project.status, "Under Construction")
                             ? precision_manufacturing
                             : new_launch
                       }

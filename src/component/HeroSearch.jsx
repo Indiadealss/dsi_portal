@@ -18,6 +18,7 @@ import Banner4 from "../Images/Aceacerville.png";
 import Banner5 from "../Images/acehannie.png";
 import Banner6 from "../Images/Aceestatebanner.png";
 import Banner7 from "../Images/eldeco.png";
+import { hasStatus } from '../utils/status';
 
 
 const HeroSearch = () => {
@@ -55,6 +56,7 @@ const HeroSearch = () => {
   const [construtStatus, setConstrutStatus] = useState('')
 
   const constructionStatus = [
+    { name: 'Pre Launch', value: 'Pre Launch' },
     { name: 'New launch', value: 'New launch' },
     { name: ' Under Construction', value: 'Under Construction' },
     { name: 'Ready to move', value: ' Ready to move' }
@@ -170,7 +172,7 @@ const HeroSearch = () => {
         // skip empty status (optional)
         if (!status) return false;
 
-        return status === selected;
+        return hasStatus(status, selected);
       });
 
     }

@@ -12,6 +12,7 @@ import PdfSlider from "./customcomponent/PdfSlider";
 import dobuleBad from "../Images/Group_454.svg";
 import area from "../Images/Group_455.svg";
 import Status from "../Images/Group_456.svg";
+import { statusList } from "../utils/status";
 import buldingIcon from "../Images/Group_457.svg";
 import {
   Bath,
@@ -217,6 +218,9 @@ function Gallery({ images, propertyData }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const [reraModal, setReraModal] = useState(false);
+  // "Rera Approved" only when the project has a real RERA number
+  const reraNo = String(propertyData?.rera ?? "").trim();
+  const hasRera = !!reraNo && !["n/a", "na", "null", "undefined", "-", "0"].includes(reraNo.toLowerCase());
   const prev = () => setActive((a) => (a - 1 + galleryImgs.length) % galleryImgs.length);
   const next = () => setActive((a) => (a + 1) % galleryImgs.length);
 
@@ -226,7 +230,7 @@ function Gallery({ images, propertyData }) {
       <div className="relative rounded-md overflow-hidden" style={{ height: 380 }}>
         <img src={galleryImgs[active]?.src} alt="property" className="w-full h-full object-cover" />
         {/* Verified Badge */}
-        <div className="absolute top-3 left-3 group z-20">
+        <div className={hasRera ? "absolute top-3 left-3 group z-20" : "hidden"}>
 
           {/* Badge */}
           <div className="bg-green-500  text-white text-xs font-semibold px-3 py-1 rounded-md flex items-center gap-1 cursor-pointer" onMouseEnter={() => setReraModal(true)} onMouseLeave={() => setReraModal(false)}>
@@ -410,7 +414,10 @@ function Highlights({ data }) {
   const items = [
     { icon: <img src={dobuleBad} size={18} className="text-blue-600 w-10 h-10" />, label: "Configuration", value: data.unitData?.map((u) => u.specs.bhk).join(", ") || (Array.isArray(data.propertyType) ? data.propertyType.join(", ") : data.propertyType) },
     { icon: <img src={area} size={18} className="text-blue-600 w-10 h-10" />, label: "Area (Sq.Ft.)", value: data.unitData?.[0]?.specs?.areaMin ? `${data.unitData[0].specs.areaMin}+` : "—" },
-    { icon: <img src={Status} size={18} className="text-blue-600 w-10 h-10" />, label: "Status", value: data.availabestatus },
+    // one box per status (a project can be e.g. Pre Launch and Under construction)
+    ...(statusList(data.availabestatus).length ? statusList(data.availabestatus) : [""]).map((status) => (
+      { icon: <img src={Status} size={18} className="text-blue-600 w-10 h-10" />, label: "Status", value: status }
+    )),
     { icon: <img src={buldingIcon} size={18} className="text-blue-600 w-10 h-10" />, label: "Property Type", value: data.property ? data.property.charAt(0).toUpperCase() + data.property.slice(1) + " Apartment" : "Residential Apartment" },
   ];
   return (

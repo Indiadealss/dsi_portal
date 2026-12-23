@@ -34,7 +34,7 @@ const COMMON_HEAD = [
 ];
 
 const COMMON_TAIL = [
-  col("availabestatus", "Status", "Ready to move or Under construction", true),
+  col("availabestatus", "Status", "Pre Launch, Under construction or Ready to move — several allowed, comma separated", true),
   col("Possession", "Possession", "Under construction only — e.g. Dec 2027, By 2028, within 6 Months"),
   col("propertyage", "Age of Property", "Ready to move only — 0-1 years, 1-5 years, 5-10 years, 10+ years"),
   col("projectTotalFloor", "Total Floors", "Total floors in the project, e.g. 32", true),

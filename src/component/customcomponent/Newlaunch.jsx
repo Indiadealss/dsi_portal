@@ -1,13 +1,14 @@
 import React, { useRef, useEffect } from "react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import ProjectsCrousal from "./ProjectsCrousal";
+import { hasStatus } from '../../utils/status';
 
 const GAP = 16;
 
 const Newlaunch = ({ properties, availabestatus }) => {
     
     const propertyes = properties.filter(
-  (item) => item.availabestatus === availabestatus
+  (item) => hasStatus(item.availabestatus, availabestatus)
 );
 
     const newCards = propertyes.map((item) => {

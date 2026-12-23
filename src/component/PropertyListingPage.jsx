@@ -5,6 +5,7 @@ import RenLabel from "../Images/RentLabel.svg";
 import LeaseLabel from "../Images/LeaseLabel.svg";
 import AllLabel from "../Images/AllProperties.svg";
 import { Link } from "react-router-dom";
+import { hasStatus } from '../utils/status';
 // import { getOnlyProperties } from "../api/api";
 
 
@@ -123,7 +124,7 @@ const PROPERTY_TYPE_LABELS = {
 const CITIES = ["Noida", "Greater Noida", "Ghaziabad", "Delhi", "Gurugram"];
 const PROP_TYPES = ["flatApartment", "plotLand", "villa", "builderFloor", "office", "shop"];
 const FURNISH_OPTIONS = ["Fully Furnished", "Semi-furnished", "Un-furnished"];
-const AVAIL_STATUS = ["Ready to move", "Under Construction", "New Launch"];
+const AVAIL_STATUS = ["Pre Launch", "Ready to move", "Under Construction", "New Launch"];
 const BHK_OPTIONS = [1, 2, 3, 4];
 
 function useIsMobile() {
@@ -820,7 +821,7 @@ const createSlug = (p) => {
     // Availability
     if (
       filters.availStatus.length &&
-      !filters.availStatus.includes(p.availabestatus)
+      !filters.availStatus.some((s) => hasStatus(p.availabestatus, s))
     ) {
       return false;
     }
