@@ -1,5 +1,6 @@
 import  { useState } from 'react';
 import { FaPhoneAlt } from "react-icons/fa";
+import { publicMobile } from '../utils/contact';
 
 const Ownerdetails = ({details}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -38,7 +39,7 @@ const Ownerdetails = ({details}) => {
                       </p>
                       <div className='flex justify-around'>
                         <div>
-                            <p className='text-green-500'>{details.mobile}</p>
+                            <p className='text-green-500'>{publicMobile(details.mobile)}</p>
                             <p className='text-sm font-bold text-green-500'>{details.email}</p>
                             <p className='text-xs text-gray-500 pt-4'>{details.name}</p>
                         </div>

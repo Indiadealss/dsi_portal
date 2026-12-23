@@ -26,6 +26,7 @@ import { setProperty } from "./Redux/propertyidSlice";
 import Seo from "./Seo";
 import Leadgentaionform from "./customcomponent/Leadgentaionform";
 import RecentlyViewedProjects, { SimilarProjects, rememberProject } from "./customcomponent/RecentlyViewedProjects";
+import { publicMobile, whatsappNumber } from "../utils/contact";
 
 
 
@@ -957,11 +958,11 @@ function LeadForm({ owner, propertyData, user }) {
 
         {owner?.mobile && (
           <div className="flex gap-3 mt-1">
-            <a href={`tel:${owner.mobile}`}
+            <a href={`tel:${publicMobile(owner.mobile)}`}
               className="cursor-pointer flex-1 flex items-center justify-center gap-2 text-white bg-blue-600 text-sm font-semibold py-2.5 rounded-md transition-all">
               <Phone size={15} /> Call Now
             </a>
-            <a href={`https://wa.me/${owner.mobile}?text=`} target="_blank" rel="noopener noreferrer"
+            <a href={`https://wa.me/${whatsappNumber(owner.mobile)}?text=`} target="_blank" rel="noopener noreferrer"
               className="cursor-pointer flex-1 flex items-center justify-center gap-2 text-white bg-green-600 text-sm font-semibold py-2.5 rounded-md hover:bg-green-700 transition-all">
               WhatsApp
             </a>

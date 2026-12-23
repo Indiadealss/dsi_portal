@@ -14,6 +14,7 @@ import { createLeadMessage, getPropertyByspid, getUserShortlist, toggleShortlist
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setProperty as setPropertyInStore } from "./Redux/propertyidSlice";
+import { publicMobile, whatsappNumber } from "../utils/contact";
 
 const SIMILAR = [
   { img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&auto=format&fit=crop", name: "Stellar IT Park", location: "Sector 62, Noida", price: "₹85 L", area: "1100 sq.ft", type: "Office Space", status: "FOR SALE" },
@@ -520,12 +521,12 @@ export default function PropertyDetailsPage() {
 
                 {/* CTAs */}
                 <div className="p-5 space-y-2.5">
-                  <a href={`tel:${property?.owner?.mobile}`}
+                  <a href={`tel:${publicMobile(property?.owner?.mobile)}`}
                     className="w-full bg-[#2F73D9] text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow-sm flex items-center justify-center gap-2">
                     <img src={call} className="w-5 h-5" alt="Call" />
                     Contact Seller
                   </a>
-                  <a href={`https://wa.me/${property?.owner?.mobile}?text=`} target="_blank" rel="noopener noreferrer"
+                  <a href={`https://wa.me/${whatsappNumber(property?.owner?.mobile)}?text=`} target="_blank" rel="noopener noreferrer"
                     className="w-full bg-[#24B15A] cursor-pointer text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow-sm flex items-center justify-center gap-2">
                     <img src={whatsapp} className="w-5 h-5" alt="WhatsApp" />
                     WhatsApp
@@ -564,12 +565,12 @@ export default function PropertyDetailsPage() {
                     </div>
                   </div>
                   <div className="flex gap-2 mt-4">
-                    <a href={`tel:${property?.owner?.mobile}`}
+                    <a href={`tel:${publicMobile(property?.owner?.mobile)}`}
                       className="flex-1 bg-[#2F73D9] text-white text-xs font-bold py-2.5 rounded-lg transition flex items-center justify-center gap-1">
                       <img src={call} className="w-5 h-5" alt="Call" />
                       Call Now
                     </a>
-                    <a href={`https://wa.me/${property?.owner?.mobile}?text=`} target="_blank" rel="noopener noreferrer"
+                    <a href={`https://wa.me/${whatsappNumber(property?.owner?.mobile)}?text=`} target="_blank" rel="noopener noreferrer"
                       className="flex-1 bg-[#24B15A] text-white text-xs font-bold py-2.5 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-1">
                       <img src={whatsapp} className="w-5 h-5" alt="WhatsApp" />
                       WhatsApp
@@ -584,8 +585,8 @@ export default function PropertyDetailsPage() {
 
       {/* ── MOBILE BOTTOM CTA ── */}
       <div className="hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E6E6E6] px-4 py-3 flex gap-2.5 shadow-2xl">
-        <a href={`tel:${property?.owner?.mobile}`} className="flex-1 bg-[#2F73D9] text-white font-bold py-3 rounded-xl text-sm transition text-center">📞 Contact</a>
-        <a href={`https://wa.me/${property?.owner?.mobile}`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#24B15A] text-white font-bold py-3 rounded-xl text-sm transition text-center">💬 WhatsApp</a>
+        <a href={`tel:${publicMobile(property?.owner?.mobile)}`} className="flex-1 bg-[#2F73D9] text-white font-bold py-3 rounded-xl text-sm transition text-center">📞 Contact</a>
+        <a href={`https://wa.me/${whatsappNumber(property?.owner?.mobile)}`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#24B15A] text-white font-bold py-3 rounded-xl text-sm transition text-center">💬 WhatsApp</a>
         <button onClick={() => setOpenLeadModal(true)} className="flex-1 border-2 border-[#2F73D9] text-[#2F73D9] font-bold py-3 rounded-xl text-sm transition">🗓 Visit</button>
       </div>
       <div className="xl:hidden h-20" />
