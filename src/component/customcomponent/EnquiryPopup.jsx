@@ -120,6 +120,8 @@ export default function EnquiryPopup() {
       });
       sessionStorage.setItem(SUBMITTED_KEY, "1");
       setStep("done");
+      // Google Ads "Submit lead form" conversion (snippet in index.html)
+      try { window.gtag_report_conversion?.(); } catch { /* tracking must never break the form */ }
     } catch (err) {
       setErrors({ otp: errMsg(err, "Could not submit, please try again") });
     } finally {
