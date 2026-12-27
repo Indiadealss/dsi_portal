@@ -58,6 +58,7 @@ import Layout from "./Layout";
 import Irishplatinum from './component/adcomponents/Irishplatinum.jsx'
 import EldecoEOE from "./component/adcomponents/EldecoEOE.jsx";
 const EldecoQuintessence = lazy(() => import("./component/adcomponents/EldecoQuintessence.jsx"));
+const Prestige150 = lazy(() => import("./component/adcomponents/Prestige150.jsx"));
 import Aceestaee from "./component/adcomponents/Aceestaee.jsx";
 import Crcmaesta from "./component/adcomponents/Crcmaesta.jsx";
 import Ashtechpresidentialtowers from "./component/adcomponents/Ashtechpresidentialtowers.jsx";
@@ -156,6 +157,7 @@ useEffect(() => {
     {path:'/eldeco-eoe',element:<EldecoEOE />},
     // PPC page. The ad URL is spelled "eledeco"; the bare path works too
     {path:'/eledeco-quintessence/address?',element:<Suspense fallback={null}><EldecoQuintessence /></Suspense>},
+    {path:'/prestige-sector-150-noida',element:<Suspense fallback={null}><Prestige150 /></Suspense>},
     {path:'/ace-estate',element:<Aceestaee />},
     {path:'/crc-maesta',element:<Crcmaesta />},
     {path:'/ashtech-presidential-towers',element:<Ashtechpresidentialtowers />},

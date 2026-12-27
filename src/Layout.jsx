@@ -18,12 +18,12 @@ const Layout = () => {
 
   // 2. Define the paths where you want to hide the header/footer
   const hiddenPaths = ["/irish-platinum", "/eldeco-eoe","/ace-estate","/crc-maesta","/ashtech-presidential-towers", "/ace-acreville", "/ace-hanei","/sobha-rivana", "/irish-eta-1-greater-noida"];
-  const isQuintessence = page === "eledeco-quintessence"; // PPC page with its own header, footer and contact bar
-  const hideLayout = isQuintessence || hiddenPaths.includes(location.pathname);
+  const isAdPage = ["eledeco-quintessence", "prestige-sector-150-noida"].includes(page); // PPC pages with their own header, footer and contact bar
+  const hideLayout = isAdPage || hiddenPaths.includes(location.pathname);
 
   // The dashboard has its own Help & Support / Contact Support entry points,
   // so the site-wide floating Call/WhatsApp widget just overlaps its content.
-  const hideFloatingContact = isQuintessence || location.pathname === "/mydashboard";
+  const hideFloatingContact = isAdPage || location.pathname === "/mydashboard";
 
   const capitalizeWords = (str) =>
   str
