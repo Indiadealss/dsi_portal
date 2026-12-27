@@ -1,6 +1,6 @@
 // Eldeco Quintessence: every project fact on the landing page lives here.
 // Prices and payment plan: Eldeco_Price_List.jpeg. Amenities and planning: the project deck.
-// Carpet areas and registration: UP-RERA filing as summarised by public listings, 24 Dec 2026.
+// Registration details: UP-RERA filing as summarised by public listings, 24 Dec 2026.
 // Check against up-rera.in and the developer's current documents before running ads.
 import nature from "../../Images/quintessence/nature.webp";
 import wellness from "../../Images/quintessence/wellness.webp";
@@ -24,9 +24,9 @@ export const PHONE = "919818763100";
 export const PHONE_DISPLAY = "+91 98187 63100";
 
 export const HOMES = [
-  { name: "3 BHK", detail: "3 bathrooms", area: "1,700", carpet: "916", price: "1.96" },
-  { name: "3 BHK Large", detail: "4 bathrooms and servant room", area: "2,100", carpet: "1,114", price: "2.42" },
-  { name: "4 BHK", detail: "5 bathrooms and servant room", area: "2,700", carpet: "1,493", price: "3.11" },
+  { name: "3 BHK", detail: "3 bathrooms", area: "1,700", price: "1.96" },
+  { name: "3 BHK Large", detail: "4 bathrooms and servant room", area: "2,100", price: "2.42" },
+  { name: "4 BHK", detail: "5 bathrooms and servant room", area: "2,700", price: "3.11" },
 ];
 export const RATE = "11,500";
 

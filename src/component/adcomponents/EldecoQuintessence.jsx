@@ -100,7 +100,6 @@ const EldecoQuintessence = () => {
                 <p>{h.detail}</p>
                 <dl>
                   <div><dt>Super built-up</dt><dd>{h.area} sq ft</dd></div>
-                  <div><dt>Carpet area</dt><dd>about {h.carpet} sq ft</dd></div>
                 </dl>
                 <button type="button" className="eq-line-btn" onClick={() => askPrice(h.name)}>Get cost sheet and floor plan</button>
               </article>
