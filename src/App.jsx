@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import "slick-carousel/slick/slick.css";
@@ -56,6 +57,7 @@ import NotFound from "./component/NotFound";
 import Layout from "./Layout";
 import Irishplatinum from './component/adcomponents/Irishplatinum.jsx'
 import EldecoEOE from "./component/adcomponents/EldecoEOE.jsx";
+const EldecoQuintessence = lazy(() => import("./component/adcomponents/EldecoQuintessence.jsx"));
 import Aceestaee from "./component/adcomponents/Aceestaee.jsx";
 import Crcmaesta from "./component/adcomponents/Crcmaesta.jsx";
 import Ashtechpresidentialtowers from "./component/adcomponents/Ashtechpresidentialtowers.jsx";
@@ -152,6 +154,8 @@ useEffect(() => {
     { path: "/", element: <Home /> },
     {path:'/irish-platinum',element:<Irishplatinum />},
     {path:'/eldeco-eoe',element:<EldecoEOE />},
+    // PPC page. The ad URL is spelled "eledeco"; the bare path works too
+    {path:'/eledeco-quintessence/address?',element:<Suspense fallback={null}><EldecoQuintessence /></Suspense>},
     {path:'/ace-estate',element:<Aceestaee />},
     {path:'/crc-maesta',element:<Crcmaesta />},
     {path:'/ashtech-presidential-towers',element:<Ashtechpresidentialtowers />},
