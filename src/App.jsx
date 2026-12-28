@@ -59,13 +59,13 @@ import Irishplatinum from './component/adcomponents/Irishplatinum.jsx'
 import EldecoEOE from "./component/adcomponents/EldecoEOE.jsx";
 const EldecoQuintessence = lazy(() => import("./component/adcomponents/EldecoQuintessence.jsx"));
 const Prestige150 = lazy(() => import("./component/adcomponents/Prestige150.jsx"));
+const IrishEta1 = lazy(() => import("./component/adcomponents/IrishEta1.jsx"));
 import Aceestaee from "./component/adcomponents/Aceestaee.jsx";
 import Crcmaesta from "./component/adcomponents/Crcmaesta.jsx";
 import Ashtechpresidentialtowers from "./component/adcomponents/Ashtechpresidentialtowers.jsx";
 import Aceacreville from "./component/adcomponents/Aceacreville.jsx";
 import Acehanei from "./component/adcomponents/Acehanei.jsx";
 import Sobharivana from "./component/adcomponents/Sobharivana.jsx";
-import Irishplatinumeta1 from "./component/adcomponents/Irishplatinumeta1.jsx";
 import Loginpage from "./component/Loginpage.jsx";
 import AllProjects from "./component/AllProjects.jsx";
 import PropertyListingPage from "./component/PropertyListingPage.jsx"
@@ -173,7 +173,7 @@ useEffect(() => {
     {path:'/it-team', element:<Itteam />},
     {path:'/sales-team', element:<Salesteam />},
     {path:'/ace-hanei',element:<Acehanei />},
-    {path:'/irish-eta-1-greater-noida',element:<Irishplatinumeta1 />},
+    {path:'/irish-eta-1-greater-noida',element:<Suspense fallback={null}><IrishEta1 /></Suspense>},
     {path:'/recent-activity', element: <Recentactivity />},
     {path:"/emicomponent",element: <Emicomponent />},
     {path:"/user",element:<Userlogin />},
