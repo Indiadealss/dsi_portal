@@ -48,7 +48,7 @@ const EldecoQuintessence = () => {
       <Seo
         title="Eldeco Quintessence Sigma 3 Greater Noida | 3 & 4 BHK from ₹1.96 Cr*"
         description="Eldeco Quintessence, Sigma 3, Greater Noida. 3 and 4 BHK homes from ₹1.96 Cr*, 30:40:30 payment plan, 7 towers, 4 homes per floor. UP-RERA UPRERAPRJ619565/12/2026."
-        canonical="https://www.indiadealsgroup.com/eledeco-quintessence/address"
+        canonical="https://www.indiadealsgroup.com/eledeco-quintessence"
       />
       <Helmet>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Marcellus&display=swap" />
@@ -57,18 +57,17 @@ const EldecoQuintessence = () => {
       <header className="eq-top">
         <img src={logo} alt="Eldeco Quint Essence" width="560" height="135" data-no-blur />
         <nav aria-label="Sections">
-          <a href="#price">Price</a>
+          <a href="#home">Home</a>
           <a href="#essences">Amenities</a>
-          <a href="#homes">Homes</a>
-          <a href="#plan">Master plan</a>
-          <a href="#location">Location</a>
+          <a href="#location">Location Map</a>
+          <a href="#price">Price List</a>
           <a href="#gallery">Gallery</a>
         </nav>
         <a className="eq-call" href={`tel:+${PHONE}`}>{PHONE_DISPLAY}</a>
       </header>
 
       <main>
-        <section className="eq-hero">
+        <section className="eq-hero" id="home">
           <picture>
             <source media="(max-width: 900px)" srcSet={heroMobile} />
             <img src={hero} alt="Aerial view of the Eldeco Quintessence towers at sunrise, artistic impression" data-no-blur fetchpriority="high" />
@@ -157,7 +156,7 @@ const EldecoQuintessence = () => {
             <p className="eq-lead">Aqua, Breeze, Cove, Dew, Ember, Flora and Grove stand apart on a plot that is open on all four sides. The clubhouse and pools sit in the middle.</p>
             <button type="button" className="eq-btn" onClick={() => setAsk({ title: "Get the brochure and master plan", topic: "Master plan and brochure", button: "Send it to me" })}>Get the brochure</button>
           </div>
-          <img src={masterplan} alt="Master plan showing seven towers, clubhouse, pools and green belt" loading="lazy" />
+          <img src={masterplan} alt="Master plan showing seven towers, clubhouse, pools and green belt" width="1800" height="1200" loading="lazy" />
         </section>
 
         <section className="eq-location" id="location">
