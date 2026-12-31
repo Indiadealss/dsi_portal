@@ -14,8 +14,8 @@ export const AGENT_RERA = "";
 export const PHONE = "919818763100";
 export const PHONE_DISPLAY = "+91 98187 63100";
 
-// The project's record in the portal; ties each enquiry to it
-export const PROPERTY_ID = "69e0a802c093dd90d6151b11";
+// The project's _id in the portal. Eta 1 has no record there yet; add the _id once it is created, so the CRM fills in the project name.
+export const PROPERTY_ID = "";
 
 // ---- Shown only after registration. From IndiaDeals' project note; not yet published by the developer. ----
 export const HOMES = [
