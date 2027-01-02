@@ -1,9 +1,19 @@
-// Prestige Sector 150, Noida: facts and switches for the landing page.
+// Prestige Bougainvillea Gardens, Sector 150, Noida: facts and switches for the landing page.
 
-// The project's UP-RERA number. While this is empty the page runs as a launch alert: no price, no sizes,
-// no amenities, no booking, because RERA does not allow an unregistered project to be advertised for sale.
-// Add the number (from up-rera.in) and check the figures below against the filing: the full page then appears.
-export const RERA_NO = "";
+// From the project's page on up-rera.in
+export const PROJECT = "Prestige Bougainvillea Gardens";
+export const RERA_NO = "UPRERAPRJ829407/12/2026";
+export const REGISTRATION = [
+  ["UP-RERA number", RERA_NO],
+  ["Registered on", "31 December 2026"],
+  ["Promoter", "Allure Developers Private Limited"],
+  ["Promoter ID", "UPRERAPRM525140"],
+  ["Location", "Sector 150, Noida"],
+];
+
+// Prices, sizes, towers and amenities (RATE, HOMES, PLANNED below) stay hidden while this is false.
+// Check them against the UP-RERA filing and the official price list, correct them, then set it to true.
+export const DETAILS_CONFIRMED = false;
 
 // IndiaDeals' own UP-RERA agent number, shown in the footer once filled in.
 export const AGENT_RERA = "";
@@ -11,7 +21,7 @@ export const AGENT_RERA = "";
 export const PHONE = "919818752056"; // the number on the existing Prestige website
 export const PHONE_DISPLAY = "+91 98187 52056";
 
-// ---- Shown only after registration. From the sales note; not yet published by Prestige. ----
+// ---- Shown only when DETAILS_CONFIRMED is true. From the sales note; not checked against the UP-RERA filing. ----
 export const RATE = 18000; // ₹ per sq ft
 export const HOMES = [
   { bhk: "2 BHK", name: "2 BHK", detail: "2 bathrooms", from: 1289, area: "1,289 to 1,295" },
@@ -30,14 +40,6 @@ export const PLANNED = [
 ];
 
 // ---- Always shown ----
-export const CONFIRMED = [
-  "Prestige Estates is planning homes in Sector 150, Noida.",
-  "Its November 2026 investor presentation lists the project as Prestige Bougainvillea Gardens.",
-  "Prestige lists it as a launch for the financial year ending March 2027.",
-  "Management has said the launch is waiting for RERA registration.",
-];
-export const AWAITED = ["UP-RERA number", "Official price list", "Floor plans and carpet areas", "Number of towers and homes", "Completion date"];
-
 export const SECTOR = [
   ["Expressways", "The sector sits where the Noida-Greater Noida Expressway meets the road to the Yamuna Expressway."],
   ["Metro", "Sector 148 station on the Aqua Line is the nearest."],

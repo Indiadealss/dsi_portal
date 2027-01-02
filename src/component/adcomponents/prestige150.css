@@ -1,4 +1,4 @@
-/* Prestige Sector 150 landing page. Navy and gold, from IndiaDeals' Prestige banner. */
+/* Prestige Bougainvillea Gardens (Sector 150) landing page. Navy and gold, from IndiaDeals' Prestige banner. */
 .ps {
   --navy: #0c1c38;
   --gold: #e3bb6a;
@@ -118,7 +118,15 @@
 .ps-foot { padding: 28px var(--side); background: #081428; color: #c3cddd; font-size: 14px; }
 .ps-foot p { max-width: 80em; margin-bottom: 12px; }
 .ps-foot a { margin-right: 16px; }
-.ps-bar { display: none; }
+.ps-contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.ps-contact svg, .ps-bar svg { display: inline; margin-right: 8px; vertical-align: -2px; }
+.ps .ps-contact .ps-btn { color: var(--navy); display: inline-flex; align-items: center; justify-content: center; }
+.ps .ps-wa { background: #25d366; border-color: #25d366; color: var(--navy); }
+.ps .ps-wa:hover { background: #1fbd5a; }
+/* wide screens: Call and WhatsApp float bottom right; phones: a full-width bar (below) */
+.ps-bar { position: fixed; right: 20px; bottom: 20px; z-index: 25; display: grid; gap: 10px; }
+.ps-bar > a { padding: 12px 20px; border: 1px solid #fff; border-radius: 99px; background: var(--gold); color: var(--navy); font-size: 16px; font-weight: 650; text-align: center; text-decoration: none; box-shadow: 0 4px 14px rgb(9 20 42 / .3); }
+.ps-bar > button { display: none; }
 
 @media (max-width: 1100px) { .ps-top nav { display: none; } .ps-five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
@@ -144,8 +152,9 @@
   .ps-gal > div { grid-template-columns: 1fr 1fr; gap: 12px; }
   .ps-gal img { height: 170px; }
   .ps-foot { padding-bottom: 84px; }
-  .ps-bar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr 1.400fr; height: 56px; background: #fff; border-top: 1px solid var(--rule); }
-  .ps-bar > * { display: grid; place-items: center; border: 0; background: none; color: var(--ink); font-size: 16px; font-weight: 650; text-decoration: none; }
+  .ps-contact > * { flex: 1; padding-inline: 10px; }
+  .ps-bar { inset: auto 0 0; z-index: 40; gap: 0; grid-template-columns: 1fr 1fr 1.400fr; height: 56px; background: #fff; border-top: 1px solid var(--rule); }
+  .ps-bar > :is(a, button) { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: var(--ink); font-size: 16px; font-weight: 650; text-decoration: none; }
   .ps-bar > button { background: var(--gold); }
 }
 @media (prefers-reduced-motion: reduce) { .ps * { animation: none !important; transition: none !important; } }

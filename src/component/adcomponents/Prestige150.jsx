@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import Seo from "../Seo.jsx";
 import LeadForm from "./Prestige150LeadForm.jsx";
-import { AGENT_RERA, AWAITED, CONFIRMED, HOMES, PHONE, PHONE_DISPLAY, PLANNED, RATE, RERA_NO, SECTOR } from "./prestige150Data";
+import { AGENT_RERA, DETAILS_CONFIRMED, HOMES, PHONE, PHONE_DISPLAY, PLANNED, PROJECT, RATE, REGISTRATION, RERA_NO, SECTOR } from "./prestige150Data";
 import logo from "../../Images/IndiadealsLogo.png";
 // hero, hero-m and clubhouse are cropped from IndiaDeals' own Prestige banner; the rest are CC0 photos (StockSnap, rawpixel)
 import hero from "../../Images/prestige150/hero.webp";
@@ -16,16 +17,15 @@ import bedroom from "../../Images/prestige150/bedroom.webp";
 import "./prestige150.css";
 
 const crore = (sqft) => ((sqft * RATE) / 1e7).toFixed(2);
-const WHATSAPP = `https://wa.me/${PHONE}?text=${encodeURIComponent("Hi, please send me updates about the Prestige project in Sector 150, Noida.")}`;
+const WHATSAPP = `https://wa.me/${PHONE}?text=${encodeURIComponent(`Hi, please send me details of ${PROJECT}, Sector 150, Noida.`)}`;
 
-// Local preview of the page as it will look after registration: add ?preview=registered. Never works on the live site.
-const previewing = import.meta.env.DEV && new URLSearchParams(window.location.search).get("preview") === "registered";
-const rera = RERA_NO || (previewing ? "(number goes here)" : "");
+// Local preview of the page with prices and sizes: add ?preview=full. Never works on the live site.
+const full = DETAILS_CONFIRMED || (import.meta.env.DEV && new URLSearchParams(window.location.search).get("preview") === "full");
 
-const DONE = rera ? "An advisor will contact you with the details." : "We will send you the RERA number, price list and floor plans once they are published.";
-const MAIN = rera
+const DONE = "An advisor will contact you with the details.";
+const MAIN = full
   ? { title: "Get the price list", topic: "Price list", button: "Get price list" }
-  : { title: "Get launch updates", topic: "Launch updates", button: "Keep me updated" };
+  : { title: "Get price and floor plans", topic: "Price and floor plans", button: "Request details" };
 
 const Prestige150 = () => {
   const [ask, setAsk] = useState(null); // what the pop-up form is for: { title, topic, button, home }
@@ -43,10 +43,8 @@ const Prestige150 = () => {
   return (
     <div className="ps" data-no-reveal>
       <Seo
-        title={rera ? "Prestige Sector 150 Noida | 2, 3 & 4 BHK Homes" : "Prestige Sector 150 Noida | Launch Updates and RERA Status"}
-        description={rera
-          ? `2, 3 and 4 BHK homes by Prestige in Sector 150, Noida. UP-RERA ${rera}. Get the price list and floor plans.`
-          : "Prestige is planning homes in Sector 150, Noida. UP-RERA registration is awaited. Get the RERA number, price list and floor plans when they are published."}
+        title={`${PROJECT}, Sector 150 Noida | UP-RERA Registered`}
+        description={`${full ? "2, 3 and 4 BHK homes at " : ""}${PROJECT}, Sector 150, Noida. UP-RERA ${RERA_NO}. Ask for the price list, floor plans and a site visit.`}
         canonical="https://www.indiadealsgroup.com/prestige-sector-150-noida"
       />
       <Helmet>
@@ -58,7 +56,7 @@ const Prestige150 = () => {
         <nav aria-label="Sections">
           <a href="#overview">Overview</a>
           <a href="#price">Price list</a>
-          <a href="#amenities">{rera ? "Amenities" : "Sports City"}</a>
+          <a href="#amenities">{full ? "Amenities" : "Sports City"}</a>
           <a href="#location">Location</a>
           <a href="#gallery">Gallery</a>
         </nav>
@@ -72,9 +70,9 @@ const Prestige150 = () => {
             <img src={hero} alt="Residential towers beside a pool at dusk, representational image" data-no-blur fetchpriority="high" />
           </picture>
           <div className="ps-pitch">
-            <h1>Prestige Sector 150 Noida</h1>
-            <p className="ps-where">{rera ? "2, 3 and 4 BHK homes in Noida's Sports City" : "A new address is planned in Noida's Sports City"}</p>
-            {rera ? (
+            <h1>{PROJECT}</h1>
+            <p className="ps-where">{full ? "2, 3 and 4 BHK homes in Noida's Sports City" : "Homes in Sector 150, Noida's Sports City"}</p>
+            {full ? (
               <>
                 <p className="ps-price"><span>From</span> ₹{crore(HOMES[0].from)} Cr*</p>
                 <ul>
@@ -82,19 +80,23 @@ const Prestige150 = () => {
                   <li>About 14.8 acres, 12 towers</li>
                   <li>Tennis, padel, pickleball and basketball</li>
                 </ul>
-                <p className="ps-note">UP-RERA {rera}. Representational image.<br />*Indicative base price. Location charges and taxes extra.</p>
+                <p className="ps-note">UP-RERA {RERA_NO} (<a href="https://www.up-rera.in" target="_blank" rel="noreferrer">up-rera.in</a>). Representational image.<br />*Indicative base price. Location charges and taxes extra.</p>
               </>
             ) : (
               <>
-                <p className="ps-price ps-soon">Launch awaited</p>
+                <p className="ps-price ps-soon">UP-RERA registered</p>
                 <ul>
                   <li>By Prestige Group</li>
                   <li>Minutes from the Noida-Greater Noida Expressway</li>
-                  <li>Price and floor plans to follow registration</li>
+                  <li>Price and floor plans on request</li>
                 </ul>
-                <p className="ps-note">UP-RERA registration awaited. No bookings are open.<br />Representational image, not the actual project.</p>
+                <p className="ps-note">UP-RERA {RERA_NO} (<a href="https://www.up-rera.in" target="_blank" rel="noreferrer">up-rera.in</a>)<br />Representational image, not the actual project.</p>
               </>
             )}
+            <div className="ps-contact">
+              <a className="ps-btn" href={`tel:+${PHONE}`}><FaPhoneAlt aria-hidden="true" /> Call now</a>
+              <a className="ps-btn ps-wa" href={WHATSAPP} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> WhatsApp</a>
+            </div>
           </div>
           <div className="ps-card" ref={formRef}><LeadForm {...MAIN} doneText={DONE} /></div>
         </section>
@@ -102,43 +104,36 @@ const Prestige150 = () => {
         <section className="ps-sec ps-over" id="overview">
           <img src={clubhouse} alt="Glass clubhouse beside a pool, representational image" loading="lazy" />
           <div>
-            <h2>{rera ? "Twelve towers in Sports City" : "What we know so far"}</h2>
-            {rera ? (
-              <dl className="ps-rows">{PLANNED.slice(3).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Developer</dt><dd>Prestige Group</dd></div><div><dt>UP-RERA</dt><dd>{rera}</dd></div></dl>
-            ) : (
-              <>
-                <ul className="ps-lines">{CONFIRMED.map((t) => <li key={t}>{t}</li>)}</ul>
-                <p className="ps-await"><b>Still to be published:</b> {AWAITED.join(", ")}.</p>
-              </>
-            )}
+            <h2>{full ? "Twelve towers in Sports City" : "Registered with UP-RERA"}</h2>
+            <dl className="ps-rows">{[...REGISTRATION, ...(full ? PLANNED.slice(3) : [])].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
         </section>
 
         <section className="ps-sec ps-dark" id="price">
-          <h2>{rera ? "Price list" : "Which home should we price for you?"}</h2>
-          <p className="ps-lead">{rera ? `Indicative prices at ₹${RATE.toLocaleString("en-IN")} per sq ft.` : "Prices will be published after UP-RERA registration. Choose a home and we will send you its price and floor plan that day."}</p>
-          <div className={`ps-cards ${rera ? "ps-five" : ""}`}>
-            {(rera ? HOMES : ["2 BHK", "3 BHK", "4 BHK"].map((b) => ({ bhk: b, name: b }))).map((h) => (
+          <h2>{full ? "Price list" : "Which home are you looking for?"}</h2>
+          <p className="ps-lead">{full ? `Indicative prices at ₹${RATE.toLocaleString("en-IN")} per sq ft.` : "Choose a home and an advisor will share its price and floor plan with you."}</p>
+          <div className={`ps-cards ${full ? "ps-five" : ""}`}>
+            {(full ? HOMES : ["2 BHK", "3 BHK", "4 BHK"].map((b) => ({ bhk: b, name: b }))).map((h) => (
               <article key={h.name}>
                 <h3>{h.name}</h3>
-                {rera
+                {full
                   ? <><p className="ps-cr">₹{crore(h.from)} Cr*</p><p>{h.area} sq ft<br />{h.detail}</p></>
-                  : <p className="ps-cr">Price awaited</p>}
-                <button type="button" className="ps-line-btn" onClick={() => setAsk({ title: `${h.name}: price and floor plan`, topic: "Price and floor plan", button: rera ? "Send it to me" : "Send it when published", home: h.bhk })}>{rera ? "Get floor plan" : `Tell me about ${h.name}`}</button>
+                  : <p className="ps-cr">Price on request</p>}
+                <button type="button" className="ps-line-btn" onClick={() => setAsk({ title: `${h.name}: price and floor plan`, topic: "Price and floor plan", button: "Send it to me", home: h.bhk })}>{full ? "Get floor plan" : `Tell me about ${h.name}`}</button>
               </article>
             ))}
           </div>
-          {rera && <p className="ps-small">*Base price. Location charges, taxes and statutory charges are extra. Ask for the carpet area of each home before you compare.</p>}
+          {full && <p className="ps-small">*Base price. Location charges, taxes and statutory charges are extra. Ask for the carpet area of each home before you compare.</p>}
         </section>
 
         <section className="ps-sport" id="amenities">
           <img src={tennis} alt="Player on an indoor tennis court, representational image" loading="lazy" />
           <div>
-            <h2>{rera ? "Play before work, or after it" : "A sector planned around sport"}</h2>
-            {rera
+            <h2>{full ? "Play before work, or after it" : "A sector planned around sport"}</h2>
+            {full
               ? <dl className="ps-rows">{PLANNED.slice(0, 3).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              : <p className="ps-lead">Sector 150 is part of Noida's Sports City scheme, which sets land aside for sports facilities alongside homes. The project's own amenities will be known once its plans are published.</p>}
-            <button type="button" className="ps-btn" onClick={() => setAsk({ title: rera ? "Get the brochure" : "Get the brochure when it is out", topic: "Brochure", button: "Send me the brochure" })}>Get the brochure</button>
+              : <p className="ps-lead">Sector 150 is part of Noida's Sports City scheme, which sets land aside for sports facilities alongside homes. Ask us for the project's own amenities and plans.</p>}
+            <button type="button" className="ps-btn" onClick={() => setAsk({ title: "Get the brochure", topic: "Brochure", button: "Send me the brochure" })}>Get the brochure</button>
           </div>
         </section>
 
@@ -160,14 +155,14 @@ const Prestige150 = () => {
 
         <section className="ps-sec ps-end">
           <div>
-            <h2>{rera ? "Book a site visit" : "Be first to know"}</h2>
+            <h2>Book a site visit</h2>
             <p className="ps-lead">
-              {rera ? <>Before you pay anyone, look up {rera} on <a href="https://www.up-rera.in" target="_blank" rel="noreferrer">up-rera.in</a>.</>
-                : <>Please do not pay a booking amount to anyone until the project appears on <a href="https://www.up-rera.in" target="_blank" rel="noreferrer">up-rera.in</a>. We will send you the number when it does.</>}
+              Before you pay anyone, look up {RERA_NO} on <a href="https://www.up-rera.in" target="_blank" rel="noreferrer">up-rera.in</a>.
             </p>
           </div>
           <div className="ps-actions">
-            <button type="button" className="ps-btn" onClick={() => setAsk(rera ? { title: "Book a site visit", topic: "Site visit", button: "Request a visit" } : MAIN)}>{rera ? "Book a visit" : "Keep me updated"}</button>
+            <button type="button" className="ps-btn" onClick={() => setAsk({ title: "Book a site visit", topic: "Site visit", button: "Request a visit" })}>Book a visit</button>
+            <a className="ps-line-btn" href={`tel:+${PHONE}`}>Call us</a>
             <a className="ps-line-btn" href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp us</a>
           </div>
         </section>
@@ -176,18 +171,18 @@ const Prestige150 = () => {
       <footer className="ps-foot">
         <p>
           This page is by IndiaDeals Group, a property advisory{AGENT_RERA && ` (UP-RERA agent ${AGENT_RERA})`}. It is not the developer's website.
-          Prestige is a name of its respective owner. All images are representational. {rera
+          {PROJECT} is registered as UP-RERA {RERA_NO}; details are on up-rera.in. Prestige is a name of its respective owner. All images are representational. {full
             ? "Prices, sizes and facilities are indicative, may change, and are not an offer. Please rely on the UP-RERA record and the agreement for sale."
-            : "The project is not yet registered with UP-RERA. This page gives information only. It is not an offer or an invitation to book, and no money is collected."}
+            : "This page gives information only and is not an offer. Please rely on the UP-RERA record and the agreement for sale."}
         </p>
         <p><a href="/info/privacy">Privacy</a> <a href="/info/terms-and-conditions">Terms</a></p>
       </footer>
 
       {!formSeen && (
         <nav className="ps-bar" aria-label="Contact">
-          <a href={`tel:+${PHONE}`}>Call</a>
-          <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
-          <button type="button" onClick={() => setAsk(MAIN)}>{rera ? "Get price list" : "Get updates"}</button>
+          <a href={`tel:+${PHONE}`}><FaPhoneAlt aria-hidden="true" /> Call</a>
+          <a className="ps-wa" href={WHATSAPP} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> WhatsApp</a>
+          <button type="button" onClick={() => setAsk(MAIN)}>{full ? "Get price list" : "Get details"}</button>
         </nav>
       )}
 
