@@ -45,7 +45,7 @@ const Prestige150 = () => {
       <Seo
         title={`${PROJECT}, Sector 150 Noida | UP-RERA Registered`}
         description={`${full ? "2, 3 and 4 BHK homes at " : ""}${PROJECT}, Sector 150, Noida. UP-RERA ${RERA_NO}. Ask for the price list, floor plans and a site visit.`}
-        canonical="https://www.indiadealsgroup.com/prestige-sector-150-noida"
+        canonical="https://www.indiadealsgroup.com/prestige-bougainvillea-gardens"
       />
       <Helmet>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gilda+Display&display=swap" />

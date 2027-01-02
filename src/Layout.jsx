@@ -18,7 +18,7 @@ const Layout = () => {
 
   // 2. Define the paths where you want to hide the header/footer
   const hiddenPaths = ["/irish-platinum", "/eldeco-eoe","/ace-estate","/crc-maesta","/ashtech-presidential-towers", "/ace-acreville", "/ace-hanei","/sobha-rivana"];
-  const isAdPage = ["eledeco-quintessence", "prestige-sector-150-noida", "irish-eta-1-greater-noida"].includes(page); // PPC pages with their own header, footer and contact bar
+  const isAdPage = ["eledeco-quintessence", "prestige-bougainvillea-gardens", "irish-eta-1-greater-noida"].includes(page); // PPC pages with their own header, footer and contact bar
   const hideLayout = isAdPage || hiddenPaths.includes(location.pathname);
 
   // The dashboard has its own Help & Support / Contact Support entry points,

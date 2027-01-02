@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/prestige-sector-150-noida", "destination": "/prestige-bougainvillea-gardens", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }
   ]

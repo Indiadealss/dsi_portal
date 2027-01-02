@@ -157,7 +157,9 @@ useEffect(() => {
     {path:'/eldeco-eoe',element:<EldecoEOE />},
     // PPC page. The ad URL is spelled "eledeco"; the bare path works too
     {path:'/eledeco-quintessence/address?',element:<Suspense fallback={null}><EldecoQuintessence /></Suspense>},
-    {path:'/prestige-sector-150-noida',element:<Suspense fallback={null}><Prestige150 /></Suspense>},
+    {path:'/prestige-bougainvillea-gardens',element:<Suspense fallback={null}><Prestige150 /></Suspense>},
+    // its old address (also redirected in vercel.json); keeps the ad tracking in the link
+    {path:'/prestige-sector-150-noida',element:<Navigate to={`/prestige-bougainvillea-gardens${window.location.search}`} replace />},
     {path:'/ace-estate',element:<Aceestaee />},
     {path:'/crc-maesta',element:<Crcmaesta />},
     {path:'/ashtech-presidential-towers',element:<Ashtechpresidentialtowers />},
